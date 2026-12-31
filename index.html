@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برامج عزري سفيان على الويب</title>
+<meta name="description" content="برامج عزري سفيان تعمل في متصفحك دون تنزيل: مواقيت الصلاة، حاسبة الدوال، تعبئة الصك البريدي، صانع الشهادات، مكتبتي الإسلامية، مع روابط تنزيلها للهاتف.">
+<link rel="icon" href="images/icon-prayer.png">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home">برامج عزري سفيان <span>على الويب</span></a>
+  <nav>
+    <a href="#home">البرامج</a>
+    <a href="#prayer">مواقيت الصلاة</a>
+    <a href="#functions">حاسبة الدوال</a>
+    <a href="#cheque">الصك البريدي</a>
+    <a href="certificates/">الشهادات</a>
+    <a href="#maktabati">مكتبتي</a>
+  </nav>
+</header>
+
+<main>
+<!-- الرئيسية -->
+<section id="view-home" class="view">
+  <div class="hero">
+    <h1>برامج عزري سفيان على الويب</h1>
+    <p>جرّب برامجي هنا في متصفحك مباشرة، على الكمبيوتر أو الهاتف، دون تنزيل ولا تثبيت.
+       ومن أرادها على هاتفه فزر «تنزيل للهاتف» تحت كل برنامج.</p>
+    <p class="hero-note">نسخ الويب العاملة الآن: مواقيت الصلاة، حاسبة الدوال، تعبئة الصك البريدي، صانع الشهادات، مكتبتي الإسلامية.</p>
+  </div>
+  <div id="cards" class="cards"></div>
+</section>
+
+<!-- مواقيت الصلاة -->
+<section id="view-prayer" class="view" hidden>
+  <h2 class="app-title">مواقيت الصلاة</h2>
+  <p class="app-sub">برزنامة وزارة الشؤون الدينية والأوقاف 1448 هـ لسبعين مدينة جزائرية.</p>
+  <div class="panel">
+    <div class="row wrap">
+      <label>المدينة
+        <select id="prayer-city" class="big-input"></select>
+      </label>
+      <label>التاريخ
+        <input id="prayer-date" type="date" class="big-input" min="2026-06-16" max="2027-06-05">
+      </label>
+      <button id="prayer-today" class="btn">اليوم</button>
+    </div>
+    <p id="prayer-hijri" class="center muted"></p>
+    <div id="prayer-next" class="next-prayer"></div>
+    <div id="prayer-times" class="times"></div>
+    <p class="muted center">الرزنامة من 16 جوان 2026 إلى 5 جوان 2027. خارج هذا النطاق نزّل برنامج الهاتف ففيه الحساب الفلكي أيضًا.</p>
+    <p class="center"><a class="btn ghost" href="https://github.com/soufazri-wq/prayer-times/releases/latest/download/Prayer-Times.apk">تنزيل للهاتف</a></p>
+  </div>
+</section>
+
+<!-- حاسبة الدوال -->
+<section id="view-functions" class="view" hidden>
+  <h2 class="app-title">حاسبة الدوال</h2>
+  <p class="app-sub">اكتب الدالة مثل <span dir="ltr">x²-2x+1</span> أو <span dir="ltr">sin(x)</span> ثم اضغط «ارسم».</p>
+  <div class="panel">
+    <div class="row wrap">
+      <label class="grow"><span dir="ltr">f(x) =</span>
+        <input id="fn-f" class="big-input ltr" value="x^2-2x+1" dir="ltr" autocomplete="off">
+      </label>
+      <label class="grow"><span dir="ltr">g(x) =</span>
+        <input id="fn-g" class="big-input ltr" value="" placeholder="اختيارية" dir="ltr" autocomplete="off">
+      </label>
+      <button id="fn-draw" class="btn primary">ارسم</button>
+    </div>
+    <div class="row wrap checks">
+      <label><input type="checkbox" id="fn-deriv" checked> منحنى المشتقة f′(x)</label>
+      <label>المجال من <input id="fn-xmin" type="number" class="small-input ltr" value="-5" dir="ltr"></label>
+      <label>إلى <input id="fn-xmax" type="number" class="small-input ltr" value="5" dir="ltr"></label>
+      <label>عند x = <input id="fn-x0" type="number" class="small-input ltr" value="2" step="any" dir="ltr"></label>
+    </div>
+    <p id="fn-error" class="error" hidden></p>
+    <canvas id="fn-canvas" width="900" height="560"></canvas>
+    <div id="fn-results" class="results"></div>
+    <h3>جدول القيم</h3>
+    <div class="table-wrap"><table id="fn-table"></table></div>
+    <p class="muted">الدوال المدعومة: sin, cos, tan, asin, acos, atan, exp, ln, log, sqrt, abs، والثابتان pi وe، والأس بـ ^ والضرب الضمني مثل 2x.</p>
+    <p class="center"><a class="btn ghost" href="https://github.com/soufazri-wq/functions-calculator/releases/latest/download/Functions-Calculator.apk">تنزيل للهاتف</a></p>
+  </div>
+</section>
+
+<!-- تعبئة الصك البريدي -->
+<section id="view-cheque" class="view" hidden>
+  <h2 class="app-title">تعبئة الصك البريدي</h2>
+  <p class="app-sub">اكتب المستفيد والمبلغ، فيتحول لحروف بالعربية والفرنسية، ثم اطبع ورقة كاملة أو التعبئة وحدها.</p>
+  <div class="panel no-print">
+    <div class="row wrap">
+      <label class="grow">لأمر (المستفيد)
+        <input id="ch-payee" class="big-input" placeholder="اسم المستفيد">
+      </label>
+      <label>المكان
+        <input id="ch-place" class="big-input" value="بسكرة">
+      </label>
+      <label>التاريخ
+        <input id="ch-date" type="date" class="big-input">
+      </label>
+    </div>
+    <div class="row wrap">
+      <label class="grow">المبلغ
+        <input id="ch-amount" class="big-input ltr" inputmode="decimal" value="1500.50" placeholder="1500.50" dir="ltr" autocomplete="off">
+      </label>
+      <div class="seg" role="group" aria-label="وحدة المبلغ">
+        <button id="ch-unit-dinar" class="seg-btn active" type="button">بالدينار</button>
+        <button id="ch-unit-centime" class="seg-btn" type="button">بالسنتيم</button>
+      </div>
+      <div class="seg" role="group" aria-label="لغة الحروف">
+        <button id="ch-lang-ar" class="seg-btn active" type="button">الحروف بالعربية</button>
+        <button id="ch-lang-fr" class="seg-btn" type="button">بالفرنسية</button>
+      </div>
+    </div>
+    <p id="ch-equiv" class="equiv"></p>
+    <p id="ch-words-ar" class="words"></p>
+    <p id="ch-words-fr" class="words ltr" dir="ltr"></p>
+    <p id="ch-error" class="error" hidden></p>
+    <div class="row wrap">
+      <button id="ch-print-full" class="btn primary" type="button">طباعة ورقة كاملة</button>
+      <button id="ch-print-fill" class="btn" type="button">طباعة التعبئة وحدها</button>
+    </div>
+    <p class="muted">جرّب الطباعة على ورقة عادية أولًا قبل وضع صكك الأصلي، والتوقيع يبقى بيدك. نسخة الويب معاينة وطباعة فقط، وصور العملات الحقيقية في برنامج الهاتف.</p>
+    <p class="center"><a class="btn ghost" href="https://github.com/soufazri-wq/cheque-postal/releases/latest/download/Cheque-Postal.apk">تنزيل للهاتف</a></p>
+  </div>
+  <div id="cheque-sheet" class="cheque-sheet">
+    <div class="cheque-head">
+      <div>بريد الجزائر — صك بريدي CCP</div>
+      <div class="cheque-amount-num" dir="ltr" id="ch-sheet-num"></div>
+    </div>
+    <div class="cheque-line"><span class="cheque-label">ادفعوا مقابل هذا الصك مبلغ:</span>
+      <span id="ch-sheet-words" class="cheque-fill"></span></div>
+    <div class="cheque-line"><span class="cheque-label">لأمر:</span>
+      <span id="ch-sheet-payee" class="cheque-fill"></span></div>
+    <div class="cheque-foot">
+      <div>في: <span id="ch-sheet-place" class="cheque-fill"></span></div>
+      <div>بتاريخ: <span id="ch-sheet-date" class="cheque-fill"></span></div>
+      <div>التوقيع:</div>
+    </div>
+  </div>
+</section>
+
+<!-- مكتبتي الإسلامية -->
+<section id="view-maktabati" class="view" hidden>
+  <h2 class="app-title">مكتبتي الإسلامية</h2>
+  <p class="app-sub">متون طالب العلم مشكولة تشكيلًا كاملًا — واحد وعشرون كتابًا تقرؤها هنا في المتصفح.</p>
+  <div id="mk-books" class="books"></div>
+  <div id="mk-book" hidden>
+    <div class="row wrap no-print">
+      <button id="mk-back" class="btn" type="button">‹ كل الكتب</button>
+      <input id="mk-search" class="big-input grow" placeholder="ابحث في هذا الكتاب (دون تشكيل)">
+      <button id="mk-font-minus" class="btn" type="button">الخط −</button>
+      <button id="mk-font-plus" class="btn" type="button">الخط +</button>
+    </div>
+    <h3 id="mk-book-title" class="center"></h3>
+    <p id="mk-book-author" class="center muted"></p>
+    <div id="mk-sections" class="sections"></div>
+    <article id="mk-reader" class="reader" hidden>
+      <h4 id="mk-reader-title"></h4>
+      <p id="mk-reader-desc" class="muted center"></p>
+      <div id="mk-reader-text"></div>
+      <div class="row wrap center-row">
+        <button id="mk-prev" class="btn" type="button">السابق</button>
+        <button id="mk-copy" class="btn ghost" type="button">نسخ النص</button>
+        <button id="mk-next" class="btn" type="button">التالي</button>
+      </div>
+    </article>
+  </div>
+  <p class="muted center">صوت الأربعين النووية وبطاقة الصورة للنشر في برنامج الهاتف.</p>
+  <p class="center"><a class="btn ghost" href="https://github.com/soufazri-wq/maktabati-islamiya/releases/latest/download/Maktabati-Islamiya.apk">تنزيل للهاتف</a></p>
+</section>
+</main>
+
+<footer>
+  <p>برامج عزري سفيان — نسخ ويب تعمل في المتصفح، ونسخ الهاتف على
+     <a href="https://soufazri-wq.github.io/djlal-apps/">موقع عزري سفيان</a>.</p>
+</footer>
+
+<script src="data.js?v=1"></script>
+<script src="prayer-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
